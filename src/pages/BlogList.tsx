@@ -15,7 +15,7 @@ const BlogList = () => {
     return <p className="text-red-500">Error loading blogs</p>;
 
   return (
-    <div className="space-y-4">
+    <div className="grid lg:grid-cols-2 xl:grid-cols-2 gap-6">
       {data?.map((blog: Blog) => (
         <BlogCard key={blog.id} blog={blog} />
       ))}

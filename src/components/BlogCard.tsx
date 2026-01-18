@@ -8,7 +8,7 @@ interface BlogCardProps {
 
 const BlogCard = ({ blog }: BlogCardProps) => {
   return (
-    <Card className="cursor-pointer hover:shadow-md transition">
+    <Card className="cursor-pointer w-full hover:shadow-md transition">
       <img
         src={blog.coverImage}
         alt={blog.title}
