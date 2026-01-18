@@ -3,6 +3,7 @@ import { getBlogById } from "../api/blogApi";
 import { Blog } from "../types/blog";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface BlogDetailProps {
   blogId: number | null;
@@ -12,39 +13,56 @@ const BlogDetail = ({ blogId }: BlogDetailProps) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["blog", blogId],
     queryFn: () => getBlogById(blogId as number),
-    enabled: !!blogId,
+    enabled: Boolean(blogId),
+    staleTime: 1000 * 60 * 5, 
   });
 
-  if (!blogId) {
+  if (!blogId) return null;
+
+  if (isLoading) {
     return (
-      <div className="text-center text-muted-foreground mt-10">
-        Select a blog from the list to read
-      </div>
+      <Card>
+        <CardContent className="p-6 space-y-4">
+          <Skeleton className="h-60 w-full rounded-lg" />
+          <Skeleton className="h-5 w-1/3" />
+          <Skeleton className="h-6 w-3/4" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+        </CardContent>
+      </Card>
     );
   }
 
-  if (isLoading) {
-    return <p className="text-muted-foreground">Loading blog...</p>;
+  if (isError || !data) {
+    return (
+      <Card>
+        <CardContent className="p-6 text-red-500">
+          Unable to load blog details.
+        </CardContent>
+      </Card>
+    );
   }
 
-  if (isError) {
-    return <p className="text-red-500">Failed to load blog</p>;
-  }
-
-  const blog = data as Blog;
+  const blog: Blog = data;
 
   return (
-    <Card>
-      <CardContent className="space-y-6 p-6">
-        {/* Cover Image */}
-        <img
-          src={blog.coverImage}
-          alt={blog.title}
-          className="w-full max-h-72 object-cover rounded-lg"
-        />
+  <Card className="overflow-hidden border shadow-sm">
+    {/* Hero / Cover Image */}
+    <div className="relative">
+      <img
+        src={blog.coverImage}
+        alt={blog.title}
+        loading="lazy"
+        className="w-full h-[220px] md:h-[360px] object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+    </div>
 
+    {/* Content */}
+    <CardContent className="p-6 md:p-10">
+      <div className="mx-auto max-w-3xl space-y-6">
         {/* Categories */}
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex flex-wrap gap-2">
           {blog.category.map((cat) => (
             <Badge key={cat} variant="secondary">
               {cat}
@@ -53,22 +71,35 @@ const BlogDetail = ({ blogId }: BlogDetailProps) => {
         </div>
 
         {/* Title */}
-        <h1 className="text-2xl font-bold leading-tight">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
           {blog.title}
         </h1>
 
-        {/* Date */}
-        <p className="text-sm text-muted-foreground">
-          {new Date(blog.date).toDateString()}
-        </p>
+        {/* Meta Info */}
+        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <span>
+            {new Date(blog.date).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </span>
+          <span>•</span>
+          <span>5 min read</span>
+        </div>
 
-        {/* Content */}
-        <p className="leading-relaxed text-gray-700">
+        {/* Divider */}
+        <div className="h-px w-full bg-border" />
+
+        {/* Blog Content */}
+        <article className="prose prose-gray max-w-none prose-headings:scroll-mt-24">
           {blog.content}
-        </p>
-      </CardContent>
-    </Card>
-  );
+        </article>
+      </div>
+    </CardContent>
+  </Card>
+);
+
 };
 
 export default BlogDetail;
