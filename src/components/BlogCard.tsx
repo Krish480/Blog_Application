@@ -4,11 +4,15 @@ import { Badge } from "@/components/ui/badge";
 
 interface BlogCardProps {
   blog: Blog;
+  onClick: () => void;
 }
 
-const BlogCard = ({ blog }: BlogCardProps) => {
+const BlogCard = ({ blog, onClick }: BlogCardProps) => {
   return (
-    <Card className="cursor-pointer w-full hover:shadow-md transition">
+    <Card
+      onClick={onClick}
+      className="cursor-pointer w-full hover:shadow-md transition hover:ring-2 hover:ring-primary/40"
+    >
       <img
         src={blog.coverImage}
         alt={blog.title}
