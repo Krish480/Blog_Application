@@ -117,6 +117,20 @@
       "date": "2025-12-10T16:30:00.000Z",
       "coverImage": "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
       "content": "Ethics form the backbone of trust in financial systems. With increased automation and complex instruments, ethical judgment plays a crucial role in decision-making. Short-term gains achieved through unethical practices often lead to long-term damage.\n\nProfessionals must prioritize transparency, integrity, and accountability. Strong ethical frameworks protect not only clients but also the credibility of the profession.\n\nIn an era of rapid change, ethics remain a constant guiding principle."
+    },
+    {
+      "id": "f4df",
+      "title": "Top JavaScript Tips Every Beginner Should Know",
+      "description": "This blog covers essential JavaScript tips and best practices that help beginners write clean, efficient, and bug-free code.",
+      "category": [
+        "JavaScript",
+        "Web Development",
+        "Programming",
+        "Frontend"
+      ],
+      "coverImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
+      "content": "JavaScript is one of the most powerful and widely used programming languages in web development. Whether you are building websites, web apps, or interactive user interfaces, JavaScript plays a key role. If you are a beginner, learning the right practices early can save you from many mistakes later",
+      "date": "2026-01-17T13:38:39.734Z"
     }
   ]
 }
